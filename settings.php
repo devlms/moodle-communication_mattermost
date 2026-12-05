@@ -38,7 +38,7 @@ if ($hassiteconfig) {
         new lang_string('serverurl_desc', 'communication_mattermost'),
         '',
         PARAM_URL,
-        50
+        30
     ));
     $settings->add(new admin_setting_configtext(
         'communication_mattermost/team',

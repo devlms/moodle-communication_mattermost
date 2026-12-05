@@ -50,8 +50,8 @@ class behat_communication_mattermost extends behat_base {
         set_config('enablecommunicationsubsystem', 1);
         set_config('serverurl', TEST_COMMUNICATION_MATTERMOST_URL, 'communication_mattermost');
         set_config('accesstoken', trim(file_get_contents(TEST_COMMUNICATION_MATTERMOST_TOKENFILE)), 'communication_mattermost');
-        set_config('team', defined('TEST_COMMUNICATION_MATTERMOST_TEAM') ? TEST_COMMUNICATION_MATTERMOST_TEAM : 'moodle',
-            'communication_mattermost');
+        $team = defined('TEST_COMMUNICATION_MATTERMOST_TEAM') ? TEST_COMMUNICATION_MATTERMOST_TEAM : 'moodle';
+        set_config('team', $team, 'communication_mattermost');
         $port = (string) parse_url(TEST_COMMUNICATION_MATTERMOST_URL, PHP_URL_PORT);
         set_config('curlsecurityblockedhosts', '');
         set_config('curlsecurityallowedport', implode("\n", array_filter(['80', '443', $port])));
@@ -60,7 +60,7 @@ class behat_communication_mattermost extends behat_base {
     /**
      * Check the channel of a course in Mattermost itself.
      *
-     * @Then /^the Mattermost channel of course "(?P<shortname>[^"]*)" should be called "(?P<name>[^"]*)" with member "(?P<username>[^"]*)"$/
+     * @Then /^the Mattermost channel of "(?P<shortname>[^"]*)" is "(?P<name>[^"]*)" with "(?P<username>[^"]*)"$/
      * @param string $shortname
      * @param string $name
      * @param string $username Mattermost username.

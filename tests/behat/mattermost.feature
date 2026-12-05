@@ -33,7 +33,7 @@ Feature: Course channels in Mattermost
     And I run all adhoc tasks
     And I am on the "NET101" "Course" page
     Then I should see "Your Mattermost room is ready."
-    And the Mattermost channel of course "NET101" should be called "NET101 Firewall basics" with member "student1"
+    And the Mattermost channel of "NET101" is "NET101 Firewall basics" with "student1"
     And I navigate to "Communication" in current page administration
     And the field "Channel purpose" matches value "Questions about the labs"
 
