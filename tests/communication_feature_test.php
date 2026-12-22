@@ -20,6 +20,7 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/mattermost_test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\communication_mattermost\communication_feature::class)]
 /**
  * Course channels in a real Mattermost server: made, named, filled, emptied and archived as Moodle changes.
  *

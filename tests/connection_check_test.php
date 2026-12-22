@@ -22,6 +22,8 @@ require_once(__DIR__ . '/mattermost_test_helper.php');
 
 use communication_mattermost\local\connection_check;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\communication_mattermost\local\connection_check::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\communication_mattermost\local\client::class)]
 /**
  * The connection check names the first thing to fix.
  *
