@@ -198,8 +198,12 @@ jobs:
           COMMIT: ${{ github.sha }}
           PLUGIN: communication_mattermost
           REPO: ${{ github.repository }}
+      # One name per attempt: a second attempt cannot deploy when two artifacts share a name.
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: site
       - id: deploy
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
